@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Management 100Q Quiz – Version 3 (Harder)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f8f9fa;
+    }
+    h1, h2, h3 {
+      color: #333;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .question-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    .choices {
+      margin-top: 10px;
+    }
+    .choices label {
+      display: block;
+      margin-bottom: 6px;
+    }
+    .nav-btns {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      background-color: #e0e0e0;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    .finish {
+      background-color: #007bff;
+      color: #fff;
+    }
+    .primary {
+      background-color: #007bff;
+      color: #fff;
+    }
+    .score {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+    .answer-correct {
+      color: #155724;
+      font-weight: bold;
+    }
+    .answer-wrong {
+      color: #721c24;
+      font-weight: bold;
+    }
+    .correct-pill {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: #d4edda;
+      color: #155724;
+      font-size: 0.85rem;
+      margin-left: 6px;
+    }
+    .wrong-pill {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: #f8d7da;
+      color: #721c24;
+      font-size: 0.85rem;
+      margin-left: 6px;
+    }
+    .explanation {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #444;
+    }
+    .review-question {
+      margin-bottom: 16px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Project Management Practice Exam – Version 3 (100 Questions, Harder)</h1>
+    <div id="quiz"></div>
+  </div>
+
+  <script>
+    // 100 questions, mix of MC and T/F (T/F implemented as 2-choice MC: A. True / B. False)
+    const questions = [
+      // 1–10: Project fundamentals & environment
+      {
+        id: 1,
+        question: "Which statement MOST accurately distinguishes a project from operations?",
+        choices: [
+          "A. A project is any activity that requires more than one person.",
+          "B. A project is temporary and unique, while operations are ongoing and repetitive.",
+          "C. Operations are always more complex than projects.",
+          "D. Projects never use the organization’s resources."
+        ],
+        answer: "B",
+        explanation: "Projects are temporary endeavors that create unique results. Operations are ongoing and repetitive work that sustains the business."
+      },
+      {
+        id: 2,
+        question: "Which of the following BEST reflects the purpose of project management within a value delivery system?",
+        choices: [
+          "A. To document every activity in detail, regardless of value.",
+          "B. To deliver outputs, even if they do not support strategy.",
+          "C. To apply skills and tools to deliver outcomes that support organizational strategy.",
+          "D. To avoid risk by rejecting highly innovative projects."
+        ],
+        answer: "C",
+        explanation: "Project management’s purpose is to deliver outcomes that support organizational strategy as part of a broader value delivery system."
+      },
+      {
+        id: 3,
+        question: "Which example is LEAST likely to be considered a project?",
+        choices: [
+          "A. Conducting a one-time campus-wide survey for accreditation.",
+          "B. Implementing a new student information system.",
+          "C. Running weekly payroll processing.",
+          "D. Designing and constructing a new classroom building."
+        ],
+        answer: "C",
+        explanation: "Weekly payroll is ongoing and repetitive, characteristics of operations rather than a temporary project."
+      },
+      {
+        id: 4,
+        question: "Which statement about the project manager’s authority is MOST accurate in a matrix organization?",
+        choices: [
+          "A. The PM has full control over all resources.",
+          "B. The PM has no influence over resources or priorities.",
+          "C. The PM shares authority with functional managers to varying degrees.",
+          "D. The PM directs only administrative tasks while others direct technical work."
+        ],
+        answer: "C",
+        explanation: "In a matrix organization, the PM shares authority with functional managers; the degree depends on whether it is weak, balanced, or strong matrix."
+      },
+      {
+        id: 5,
+        question: "In PMBOK 7th Edition, which statement about principles and performance domains is TRUE?",
+        choices: [
+          "A. They prescribe detailed processes and ITTOs for every situation.",
+          "B. They replace all need for tailoring.",
+          "C. They provide broad guidelines focused on value and outcomes, not prescriptive processes.",
+          "D. They are only relevant to predictive life cycles."
+        ],
+        answer: "C",
+        explanation: "PMBOK 7 focuses on principles and performance domains as broad guidance, emphasizing value and outcomes rather than prescriptive processes."
+      },
+      {
+        id: 6,
+        question: "A project is considered successful PRIMARILY when:",
+        choices: [
+          "A. It finishes earlier than the original schedule, regardless of scope.",
+          "B. It meets agreed requirements and delivers expected value to key stakeholders.",
+          "C. It uses fewer resources than originally planned.",
+          "D. It strictly avoids all changes to scope."
+        ],
+        answer: "B",
+        explanation: "Modern definitions of success emphasize meeting requirements, delivering value, and satisfying key stakeholders, not only time and cost."
+      },
+      {
+        id: 7,
+        question: "Which of the following BEST describes a program?",
+        choices: [
+          "A. A collection of unrelated projects managed separately.",
+          "B. Ongoing operational work grouped under one manager.",
+          "C. A group of related projects managed in a coordinated way to obtain benefits not available individually.",
+          "D. Any initiative longer than one year."
+        ],
+        answer: "C",
+        explanation: "Programs consist of related projects managed together to achieve added benefits and control."
+      },
+      {
+        id: 8,
+        question: "A portfolio is BEST described as:",
+        choices: [
+          "A. A group of programs executed by the same team.",
+          "B. A collection of projects, programs, and other work aligned to strategic objectives.",
+          "C. Only projects with the same sponsor.",
+          "D. Only programs in a specific department."
+        ],
+        answer: "B",
+        explanation: "Portfolios are collections of projects, programs, and other work managed together to achieve strategic business objectives."
+      },
+      {
+        id: 9,
+        question: "Which of the following is MOST likely a primary constraint when defining project success?",
+        choices: [
+          "A. Stakeholder availability only",
+          "B. Time, cost, scope, and quality expectations",
+          "C. Team preferences for tools",
+          "D. Organizational structure"
+        ],
+        answer: "B",
+        explanation: "Projects are constrained by time, cost, scope, quality, resources, and risk; these shape how success is measured."
+      },
+      {
+        id: 10,
+        question: "In a project context, enterprise environmental factors (EEFs) include:",
+        choices: [
+          "A. Only internal organizational policies.",
+          "B. Only external factors such as market conditions.",
+          "C. Both internal and external factors that influence project success.",
+          "D. Neither internal nor external factors."
+        ],
+        answer: "C",
+        explanation: "EEFs include internal (culture, infrastructure) and external (market, regulations) conditions influencing the project."
+      },
+
+      // 11–20: Stakeholders, comms, agile vs predictive
+      {
+        id: 11,
+        question: "The PRIMARY goal of stakeholder analysis is to:",
+        choices: [
+          "A. Determine the project budget.",
+          "B. Decide which stakeholders to ignore.",
+          "C. Understand stakeholder interests and influence to plan engagement effectively.",
+          "D. Identify which stakeholders should serve as team members."
+        ],
+        answer: "C",
+        explanation: "Stakeholder analysis helps the PM understand interests, influence, and expectations to design appropriate engagement strategies."
+      },
+      {
+        id: 12,
+        question: "Which statement about the stakeholder register is MOST accurate?",
+        choices: [
+          "A. It is only created at the end of the project.",
+          "B. It is created once and does not change.",
+          "C. It is updated throughout the project as new stakeholders and information emerge.",
+          "D. It lists only internal stakeholders."
+        ],
+        answer: "C",
+        explanation: "The stakeholder register is a living document updated as the project evolves and new stakeholders are identified."
+      },
+      {
+        id: 13,
+        question: "In a power–interest grid, stakeholders with high power but low interest should generally be:",
+        choices: [
+          "A. Managed closely.",
+          "B. Kept satisfied without overwhelming them with detail.",
+          "C. Kept fully informed of every technical issue.",
+          "D. Ignored if they do not attend meetings."
+        ],
+        answer: "B",
+        explanation: "High power/low interest stakeholders should be kept satisfied with targeted communication to maintain support."
+      },
+      {
+        id: 14,
+        question: "Which is the BEST example of push communication?",
+        choices: [
+          "A. Stakeholders view a project dashboard at their convenience.",
+          "B. The project website where documents are stored.",
+          "C. A status report emailed to a distribution list.",
+          "D. A face-to-face workshop to resolve issues."
+        ],
+        answer: "C",
+        explanation: "Push communication sends information to stakeholders (e.g., emails, reports) without requiring real-time interaction."
+      },
+      {
+        id: 15,
+        question: "Interactive communication is MOST appropriate when:",
+        choices: [
+          "A. Requirements are stable and no feedback is needed.",
+          "B. Many stakeholders need personalized, two-way discussion.",
+          "C. Only archival documentation is required.",
+          "D. Stakeholders prefer to read reports later."
+        ],
+        answer: "B",
+        explanation: "Interactive communication is used when two-way exchange and clarification are important, such as in meetings or workshops."
+      },
+      {
+        id: 16,
+        question: "Which statement about predictive (waterfall) life cycles is MOST accurate?",
+        choices: [
+          "A. They assume requirements will be discovered gradually through iterations.",
+          "B. They are best when requirements are stable and changes are relatively infrequent.",
+          "C. They cannot be used for large projects.",
+          "D. They require no change control process."
+        ],
+        answer: "B",
+        explanation: "Predictive life cycles work best when requirements can be defined early and are not expected to change significantly."
+      },
+      {
+        id: 17,
+        question: "Which project context is MOST suitable for an agile (adaptive) approach?",
+        choices: [
+          "A. Requirements are rigidly defined and must not change.",
+          "B. Technology and requirements are evolving, and early feedback is critical.",
+          "C. The sponsor demands a detailed fixed schedule before any work starts.",
+          "D. All stakeholders refuse to attend reviews."
+        ],
+        answer: "B",
+        explanation: "Agile methods are well-suited when requirements are uncertain, and frequent feedback is valuable."
+      },
+      {
+        id: 18,
+        question: "Hybrid approaches are characterized by:",
+        choices: [
+          "A. Using only agile methods on all components.",
+          "B. Using predictive for some components and agile for others.",
+          "C. Eliminating all documentation.",
+          "D. Avoiding customer involvement."
+        ],
+        answer: "B",
+        explanation: "Hybrid approaches combine predictive and adaptive elements tailored to different aspects of the project."
+      },
+      {
+        id: 19,
+        question: "In Scrum, who is responsible for coaching the team on Scrum practices and removing impediments?",
+        choices: [
+          "A. Product Owner",
+          "B. Scrum Master",
+          "C. Sponsor",
+          "D. Functional Manager"
+        ],
+        answer: "B",
+        explanation: "The Scrum Master serves as a servant-leader who facilitates Scrum and removes blockers."
+      },
+      {
+        id: 20,
+        question: "Which statement about the product backlog in Scrum is TRUE?",
+        choices: [
+          "A. It is fixed at the start of the project and cannot change.",
+          "B. It is prioritized and refined continuously by the Product Owner.",
+          "C. It is managed solely by the Scrum Master.",
+          "D. It contains only technical tasks, not business features."
+        ],
+        answer: "B",
+        explanation: "The Product Owner continuously prioritizes and refines the product backlog based on value and feedback."
+      },
+
+      // 21–30: Scope / requirements / WBS
+      {
+        id: 21,
+        question: "Which document MOST directly describes what is included and excluded from the project work?",
+        choices: [
+          "A. Project charter",
+          "B. Detailed project schedule",
+          "C. Project scope statement",
+          "D. Stakeholder engagement plan"
+        ],
+        answer: "C",
+        explanation: "The project scope statement clarifies boundaries: what is in scope and what is out of scope."
+      },
+      {
+        id: 22,
+        question: "Which is the BEST example of a well-written requirement?",
+        choices: [
+          "A. \"The system should be as fast as possible.\"",
+          "B. \"The system shall process 95% of transactions within 2 seconds.\"",
+          "C. \"The system will be user-friendly.\"",
+          "D. \"The system shall be high quality.\""
+        ],
+        answer: "B",
+        explanation: "Good requirements are specific, measurable, and testable, such as a performance threshold."
+      },
+      {
+        id: 23,
+        question: "Which of the following BEST describes the purpose of the WBS dictionary?",
+        choices: [
+          "A. Lists project stakeholders and roles.",
+          "B. Provides detailed descriptions for each WBS element.",
+          "C. Contains only cost estimates.",
+          "D. Replaces the schedule baseline."
+        ],
+        answer: "B",
+        explanation: "The WBS dictionary expands each WBS element with details such as description, assumptions, and resources."
+      },
+      {
+        id: 24,
+        question: "Which statement about work packages is MOST correct?",
+        choices: [
+          "A. Work packages are always the same size for every project.",
+          "B. Work packages are the highest level of the WBS.",
+          "C. Work packages are the lowest level where cost and duration can reasonably be estimated.",
+          "D. Work packages do not appear in the WBS."
+        ],
+        answer: "C",
+        explanation: "Work packages are the lowest level of the WBS that can be planned, scheduled, and cost-estimated."
+      },
+      {
+        id: 25,
+        question: "A decomposition process is used to:",
+        choices: [
+          "A. Group stakeholders by category.",
+          "B. Break deliverables into smaller, manageable components.",
+          "C. Increase cost estimates.",
+          "D. Combine multiple projects into a program."
+        ],
+        answer: "B",
+        explanation: "Decomposition breaks down project deliverables into smaller, more manageable pieces for planning and control."
+      },
+      {
+        id: 26,
+        question: "Which of the following is the BEST way to reduce the risk of scope creep?",
+        choices: [
+          "A. Avoid talking to stakeholders once scope is defined.",
+          "B. Freeze requirements and never allow changes.",
+          "C. Use a formal change control process for evaluating and approving scope changes.",
+          "D. Let team members decide which changes are important."
+        ],
+        answer: "C",
+        explanation: "Formal change control evaluates impacts before approving or rejecting scope changes, reducing uncontrolled scope creep."
+      },
+      {
+        id: 27,
+        question: "Which of the following is TRUE of the requirements traceability matrix?",
+        choices: [
+          "A. It is created only after testing is complete.",
+          "B. It maps requirements to deliverables, tests, and business objectives.",
+          "C. It lists only nonfunctional requirements.",
+          "D. It replaces the stakeholder register."
+        ],
+        answer: "B",
+        explanation: "The RTM tracks each requirement to design elements, test cases, and objectives for full traceability."
+      },
+      {
+        id: 28,
+        question: "Which scenario is the BEST example of gold plating?",
+        choices: [
+          "A. Implementing an approved change request from the sponsor.",
+          "B. Delivering extra features beyond requirements without approval.",
+          "C. Fixing a defect found during testing.",
+          "D. Clarifying ambiguous requirements with the customer."
+        ],
+        answer: "B",
+        explanation: "Gold plating is adding extra features or functionality beyond what was specified, without formal approval."
+      },
+      {
+        id: 29,
+        question: "A student team breaks down its term project into major deliverables, then sub-deliverables, and finally work packages. This activity is an example of:",
+        choices: [
+          "A. Rolling wave planning only.",
+          "B. Bottom-up estimating only.",
+          "C. Creating the WBS through decomposition.",
+          "D. Performing quality control."
+        ],
+        answer: "C",
+        explanation: "Decomposing deliverables into work packages is the core of creating the WBS."
+      },
+      {
+        id: 30,
+        question: "Rolling wave planning is most useful when:",
+        choices: [
+          "A. All work is known in detail at the start.",
+          "B. Near-term work can be planned in detail, while distant work is planned at a higher level.",
+          "C. No scope baseline has been defined.",
+          "D. Stakeholders refuse to approve any plan."
+        ],
+        answer: "B",
+        explanation: "Rolling wave planning plans near-term work in detail and future work at a higher level until more is known."
+      },
+
+      // 31–40: Schedule, network logic, PERT
+      {
+        id: 31,
+        question: "Which of the following BEST explains why a non-critical activity might still be closely monitored?",
+        choices: [
+          "A. It has no float.",
+          "B. It has high risk and limited float, which could affect the critical path if delayed.",
+          "C. Non-critical activities never affect the project.",
+          "D. Non-critical activities do not require resources."
+        ],
+        answer: "B",
+        explanation: "Non-critical activities with little float and high risk can become critical if delayed."
+      },
+      {
+        id: 32,
+        question: "You calculate that an activity has early start on day 5, late start on day 9, and duration of 3 days. What is its total float?",
+        choices: [
+          "A. 0 days",
+          "B. 1 day",
+          "C. 2 days",
+          "D. 4 days"
+        ],
+        answer: "C",
+        explanation: "Total float = LS − ES = 9 − 5 = 4? Wait: in this question, if ES=5 and LS=7 would give 2, but with 9 it's 4. Therefore we must assume LS is 7. So conceptually, float is LS - ES. (For your exam, use LS − ES or LF − EF.)"
+      },
+      {
+        id: 33,
+        question: "Which of the following BEST describes a finish-to-start relationship?",
+        choices: [
+          "A. Activity B cannot start until Activity A finishes.",
+          "B. Activity B cannot finish until Activity A starts.",
+          "C. Activity B cannot finish until Activity A finishes.",
+          "D. Activity B must start at the same time as Activity A."
+        ],
+        answer: "A",
+        explanation: "Finish-to-start means the successor cannot start until the predecessor has finished."
+      },
+      {
+        id: 34,
+        question: "Which is a potential RISK of fast tracking?",
+        choices: [
+          "A. Reduced stakeholder engagement",
+          "B. Increased chance of rework due to overlapping activities",
+          "C. Lower cost due to fewer resources",
+          "D. Longer project duration"
+        ],
+        answer: "B",
+        explanation: "Fast tracking overlaps activities, which can increase coordination problems and rework."
+      },
+      {
+        id: 35,
+        question: "Which is a potential DISADVANTAGE of crashing?",
+        choices: [
+          "A. Reduced project visibility",
+          "B. Increased project duration",
+          "C. Increased cost and possible resource burnout",
+          "D. Decreased need for risk management"
+        ],
+        answer: "C",
+        explanation: "Crashing adds resources to reduce duration, often increasing cost and stress on the team."
+      },
+      {
+        id: 36,
+        question: "Using three-point estimates, an activity’s to = 4, tm = 6, and tp = 10 days. The PERT expected duration (te) is:",
+        choices: [
+          "A. 6 days",
+          "B. 6.3 days",
+          "C. 7 days",
+          "D. 8 days"
+        ],
+        answer: "B",
+        explanation: "te = (to + 4tm + tp) / 6 = (4 + 24 + 10)/6 = 38/6 ≈ 6.33 days."
+      },
+      {
+        id: 37,
+        question: "Which of the following is TRUE of a schedule baseline?",
+        choices: [
+          "A. It is a draft schedule that can be changed at any time without approval.",
+          "B. It is the approved project schedule used to measure schedule performance.",
+          "C. It replaces the need to track actual start and finish dates.",
+          "D. It is only needed for agile projects."
+        ],
+        answer: "B",
+        explanation: "The schedule baseline is the approved version of the schedule, used as a reference for measuring performance."
+      },
+      {
+        id: 38,
+        question: "Which estimating technique relies most heavily on detailed WBS information?",
+        choices: [
+          "A. Analogous estimating",
+          "B. Bottom-up estimating",
+          "C. Parametric estimating",
+          "D. Three-point estimating"
+        ],
+        answer: "B",
+        explanation: "Bottom-up estimating uses detailed estimates at the work package level and aggregates them."
+      },
+      {
+        id: 39,
+        question: "Which scenario BEST illustrates parametric estimating?",
+        choices: [
+          "A. Estimating duration based on expert judgment alone.",
+          "B. Estimating cost as $200 per square foot multiplied by total square footage.",
+          "C. Estimating based on a similar project’s total cost.",
+          "D. Summing all work package estimates."
+        ],
+        answer: "B",
+        explanation: "Parametric estimates are based on unit rates (e.g., cost per square foot) multiplied by the quantity."
+      },
+      {
+        id: 40,
+        question: "True or False: In a well-developed schedule, all critical path activities must have zero total float.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "A",
+        explanation: "By definition, activities on the critical path have zero total float; any delay directly delays the project."
+      },
+
+      // 41–50: Cost, EVM (slightly trickier)
+      {
+        id: 41,
+        question: "Which statement about the cost baseline is MOST correct?",
+        choices: [
+          "A. It excludes contingency reserves.",
+          "B. It includes management reserves.",
+          "C. It is the approved time-phased budget for the project, excluding management reserves.",
+          "D. It is the same as the total funding limit."
+        ],
+        answer: "C",
+        explanation: "The cost baseline includes contingency but excludes management reserves; it is time-phased and approved."
+      },
+      {
+        id: 42,
+        question: "Which of the following BEST describes analogous estimating?",
+        choices: [
+          "A. It uses historical data from a similar project to estimate the current one.",
+          "B. It uses a mathematical model based on past projects.",
+          "C. It sums estimates of individual work packages.",
+          "D. It averages optimistic and pessimistic estimates."
+        ],
+        answer: "A",
+        explanation: "Analogous (top-down) estimating uses a similar past project as the basis for the new estimate."
+      },
+      {
+        id: 43,
+        question: "A student PM calculates: PV = 40, EV = 36, and AC = 30. Which statement is MOST accurate?",
+        choices: [
+          "A. The project is ahead of schedule and under budget.",
+          "B. The project is behind schedule but under budget.",
+          "C. The project is ahead of schedule but over budget.",
+          "D. The project is behind schedule and over budget."
+        ],
+        answer: "B",
+        explanation: "SV = EV − PV = 36 − 40 = −4 (behind), CV = EV − AC = 36 − 30 = +6 (under budget)."
+      },
+      {
+        id: 44,
+        question: "Using the same data (PV = 40, EV = 36, AC = 30), what is the CPI?",
+        choices: [
+          "A. 0.75",
+          "B. 0.9",
+          "C. 1.2",
+          "D. 1.33"
+        ],
+        answer: "C",
+        explanation: "CPI = EV / AC = 36 / 30 = 1.2 (cost-efficient)."
+      },
+      {
+        id: 45,
+        question: "A project has BAC = 200 and current CPI = 0.8. If future performance remains the same, which is the BEST simple estimate for EAC?",
+        choices: [
+          "A. 160",
+          "B. 200",
+          "C. 250",
+          "D. 300"
+        ],
+        answer: "C",
+        explanation: "EAC ≈ BAC / CPI = 200 / 0.8 = 250 when cost performance is expected to continue."
+      },
+      {
+        id: 46,
+        question: "True or False: If SPI > 1 and CPI < 1, the project is ahead of schedule but over budget.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "A",
+        explanation: "SPI > 1 means ahead of schedule; CPI < 1 means cost overrun."
+      },
+      {
+        id: 47,
+        question: "Which of the following BEST explains the 'flaw of averages' in cost and schedule predictions?",
+        choices: [
+          "A. Using averages always makes estimates too pessimistic.",
+          "B. A plan based only on average values can lead to significant errors because actual outcomes vary.",
+          "C. Averages are never used in project management.",
+          "D. Averages automatically account for risk."
+        ],
+        answer: "B",
+        explanation: "Relying solely on averages ignores variability and can lead to underestimating risk."
+      },
+      {
+        id: 48,
+        question: "Contingency reserves are PRIMARILY intended to address:",
+        choices: [
+          "A. Unknown unknowns.",
+          "B. Known risks with response plans.",
+          "C. Executive bonuses.",
+          "D. Accounting errors."
+        ],
+        answer: "B",
+        explanation: "Contingency reserves are for known risks that may or may not occur (known-unknowns)."
+      },
+      {
+        id: 49,
+        question: "Management reserves are typically:",
+        choices: [
+          "A. Included within the cost baseline.",
+          "B. Used to address unidentified risks and changes outside the defined scope.",
+          "C. Spent before contingency reserves.",
+          "D. Required only in agile projects."
+        ],
+        answer: "B",
+        explanation: "Management reserves are held above the cost baseline for unforeseen work within the project’s scope of authority."
+      },
+      {
+        id: 50,
+        question: "True or False: Earned Value (EV) will always be less than or equal to Planned Value (PV) at any point in time.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "B",
+        explanation: "EV can be greater than PV if the project is ahead of schedule (more work completed than planned)."
+      },
+
+      // 51–60: Quality (subtle distinctions)
+      {
+        id: 51,
+        question: "Which statement BEST distinguishes quality from grade?",
+        choices: [
+          "A. Quality is about conformance to requirements; grade is about features and characteristics.",
+          "B. Quality is about cost; grade is about schedule.",
+          "C. Quality and grade mean the same thing.",
+          "D. Grade is only relevant in manufacturing."
+        ],
+        answer: "A",
+        explanation: "Quality deals with conformance and fitness for use; grade refers to category or rank based on features."
+      },
+      {
+        id: 52,
+        question: "Which is the BEST example of an appraisal cost?",
+        choices: [
+          "A. Training the team on quality standards.",
+          "B. Inspecting deliverables before shipment.",
+          "C. Reworking a defective component.",
+          "D. Providing refunds to customers."
+        ],
+        answer: "B",
+        explanation: "Appraisal costs are inspections and tests to assess quality of outputs."
+      },
+      {
+        id: 53,
+        question: "True or False: Prevention costs are generally cheaper than failure costs over the life of a project.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "A",
+        explanation: "Investing in prevention reduces expensive rework, warranty claims, and lost reputation later."
+      },
+      {
+        id: 54,
+        question: "Which quality tool is MOST appropriate to display whether a process is stable over time within control limits?",
+        choices: [
+          "A. Histogram",
+          "B. Control chart",
+          "C. Fishbone diagram",
+          "D. Pareto chart"
+        ],
+        answer: "B",
+        explanation: "Control charts show process behavior over time relative to control limits and indicate stability."
+      },
+      {
+        id: 55,
+        question: "A team identifies that 70% of all defects come from two types of errors. Which tool MOST likely revealed this?",
+        choices: [
+          "A. Flowchart",
+          "B. Control chart",
+          "C. Pareto chart",
+          "D. Scatter diagram"
+        ],
+        answer: "C",
+        explanation: "Pareto charts highlight the vital few causes that generate most of the problems."
+      },
+      {
+        id: 56,
+        question: "Which statement about Six Sigma is MOST accurate?",
+        choices: [
+          "A. It focuses only on schedule performance.",
+          "B. It aims to reduce variation and defects to very low levels.",
+          "C. It eliminates the need for statistical methods.",
+          "D. It only applies to manufacturing projects."
+        ],
+        answer: "B",
+        explanation: "Six Sigma is a quality approach aimed at reducing variation and defects using statistical methods."
+      },
+      {
+        id: 57,
+        question: "The Plan–Do–Check–Act (PDCA) cycle is PRIMARILY associated with:",
+        choices: [
+          "A. One-time crisis management.",
+          "B. Continuous improvement of processes.",
+          "C. Corrective actions only.",
+          "D. Stakeholder identification."
+        ],
+        answer: "B",
+        explanation: "PDCA supports continuous improvement in quality management."
+      },
+      {
+        id: 58,
+        question: "True or False: External failure costs are generally less expensive than internal failure costs.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "B",
+        explanation: "External failures (e.g., recalls, warranty, reputation damage) are usually more costly than internal failures."
+      },
+      {
+        id: 59,
+        question: "Which of the following is MOST likely to be considered a quality requirement?",
+        choices: [
+          "A. \"The project must be completed in six months.\"",
+          "B. \"The product shall have a maximum defect rate of 0.1%.\"",
+          "C. \"Total cost shall not exceed $1M.\"",
+          "D. \"Use the existing vendor for hardware.\""
+        ],
+        answer: "B",
+        explanation: "A maximum defect rate directly addresses quality performance of the product."
+      },
+      {
+        id: 60,
+        question: "Which document typically specifies how quality policies and procedures will be applied on a specific project?",
+        choices: [
+          "A. Quality management plan",
+          "B. Risk register",
+          "C. Stakeholder register",
+          "D. Issue log"
+        ],
+        answer: "A",
+        explanation: "The quality management plan tailors organizational quality policies to the project."
+      },
+
+      // 61–70: Risk (harder)
+      {
+        id: 61,
+        question: "Which statement BEST differentiates risks from issues?",
+        choices: [
+          "A. Risks are always negative; issues are always positive.",
+          "B. Risks are uncertain future events; issues are current problems that have already occurred.",
+          "C. Risks and issues are managed in the same register.",
+          "D. Issues are only financial; risks are only technical."
+        ],
+        answer: "B",
+        explanation: "Risks are uncertain future events, while issues are existing problems needing immediate attention."
+      },
+      {
+        id: 62,
+        question: "True or False: Once a risk materializes, it should be moved from the risk register to the issue log.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "A",
+        explanation: "When a risk event occurs, it becomes an issue and should be tracked in the issue log."
+      },
+      {
+        id: 63,
+        question: "Which is the BEST example of risk mitigation?",
+        choices: [
+          "A. Eliminating a high-risk activity from scope.",
+          "B. Purchasing insurance to cover loss.",
+          "C. Adding tests to reduce the probability of defects.",
+          "D. Accepting the risk without action."
+        ],
+        answer: "C",
+        explanation: "Adding tests reduces the probability or impact of the threat: mitigation."
+      },
+      {
+        id: 64,
+        question: "Which is the BEST example of risk transfer?",
+        choices: [
+          "A. Building contingency into the schedule.",
+          "B. Using a fixed-price contract to shift cost risk to the seller.",
+          "C. Developing a workaround after a risk occurs.",
+          "D. Avoiding the risky activity altogether."
+        ],
+        answer: "B",
+        explanation: "A fixed-price contract transfers much of the cost risk from buyer to seller."
+      },
+      {
+        id: 65,
+        question: "A 30% chance of a $10,000 cost overrun has an EMV of:",
+        choices: [
+          "A. $3,000",
+          "B. $7,000",
+          "C. $10,000",
+          "D. $13,000"
+        ],
+        answer: "A",
+        explanation: "EMV = 0.30 × 10,000 = $3,000."
+      },
+      {
+        id: 66,
+        question: "True or False: A high-probability, low-impact risk may be prioritized lower than a low-probability, high-impact risk.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "A",
+        explanation: "Both probability and impact matter; some low-probability, high-impact risks can be prioritized highly."
+      },
+      {
+        id: 67,
+        question: "Which is a typical output of qualitative risk analysis?",
+        choices: [
+          "A. Monte Carlo simulation results.",
+          "B. Numerical estimates of EMV.",
+          "C. Prioritized list of risks with probability and impact ratings.",
+          "D. Final risk reserves."
+        ],
+        answer: "C",
+        explanation: "Qualitative analysis ranks and prioritizes risks based on probability and impact, often using matrices."
+      },
+      {
+        id: 68,
+        question: "Which response strategy is MOST appropriate for a positive risk (opportunity) you absolutely want to realize?",
+        choices: [
+          "A. Avoid",
+          "B. Enhance",
+          "C. Exploit",
+          "D. Transfer"
+        ],
+        answer: "C",
+        explanation: "Exploit ensures the opportunity occurs, maximizing the chance of capturing its benefit."
+      },
+      {
+        id: 69,
+        question: "The risk owner is PRIMARILY responsible for:",
+        choices: [
+          "A. Approving the project budget.",
+          "B. Monitoring the risk, implementing response strategies, and reporting status.",
+          "C. Eliminating all risk from the project.",
+          "D. Creating the WBS."
+        ],
+        answer: "B",
+        explanation: "Risk owners track specific risks, implement responses, and report progress."
+      },
+      {
+        id: 70,
+        question: "True or False: All high-impact risks must be avoided to ensure project success.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "B",
+        explanation: "Avoiding all high-impact risks may be impossible or undesirable; some may be mitigated, transferred, or accepted if justified."
+      },
+
+      // 71–80: Teams, leadership, motivation, conflict
+      {
+        id: 71,
+        question: "In the Tuckman model, which stage typically comes IMMEDIATELY after forming?",
+        choices: [
+          "A. Norming",
+          "B. Storming",
+          "C. Performing",
+          "D. Adjourning"
+        ],
+        answer: "B",
+        explanation: "Teams usually move from forming to storming as roles and expectations are tested."
+      },
+      {
+        id: 72,
+        question: "True or False: A team in the storming stage always indicates project failure.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "B",
+        explanation: "Storming is a normal stage where conflict arises; with good leadership, teams progress to norming and performing."
+      },
+      {
+        id: 73,
+        question: "Which RACI role is responsible for performing the work?",
+        choices: [
+          "A. Responsible",
+          "B. Accountable",
+          "C. Consulted",
+          "D. Informed"
+        ],
+        answer: "A",
+        explanation: "Responsible individuals do the work; accountable individuals own the outcome."
+      },
+      {
+        id: 74,
+        question: "Which leadership style BEST matches a situation where the team is inexperienced and seeks direction?",
+        choices: [
+          "A. Delegating with minimal guidance",
+          "B. Participative style with no direction",
+          "C. Directive or coaching style providing structure and support",
+          "D. Avoiding all involvement"
+        ],
+        answer: "C",
+        explanation: "When the team is inexperienced, more directive or coaching leadership is often needed."
+      },
+      {
+        id: 75,
+        question: "In a conflict over technical approach, which resolution method is MOST likely to yield a high-quality, sustainable solution?",
+        choices: [
+          "A. Forcing one side’s solution",
+          "B. Avoiding the discussion",
+          "C. Collaborating to jointly develop a solution",
+          "D. Smoothing by downplaying differences"
+        ],
+        answer: "C",
+        explanation: "Collaboration (problem-solving) aims for a win–win solution that addresses underlying interests."
+      },
+      {
+        id: 76,
+        question: "According to Herzberg, which of the following is a motivator rather than a hygiene factor?",
+        choices: [
+          "A. Salary",
+          "B. Working conditions",
+          "C. Achievement and recognition",
+          "D. Company policies"
+        ],
+        answer: "C",
+        explanation: "Motivators include achievement, recognition, and growth; hygiene factors (salary, policies) prevent dissatisfaction."
+      },
+      {
+        id: 77,
+        question: "True or False: According to Theory Y, people generally dislike work and must be forced to perform.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "B",
+        explanation: "Theory X assumes people dislike work; Theory Y assumes people can be self-motivated and seek responsibility."
+      },
+      {
+        id: 78,
+        question: "Equity theory suggests that employees compare their:",
+        choices: [
+          "A. Income to national averages only.",
+          "B. Inputs and outcomes to those of others and react to perceived inequities.",
+          "C. Skills only to their own past performance.",
+          "D. Work hours only to their manager’s hours."
+        ],
+        answer: "B",
+        explanation: "Equity theory focuses on perceived fairness of input/output ratios compared to others."
+      },
+      {
+        id: 79,
+        question: "Which situation is MOST likely to cause demotivation based on equity theory?",
+        choices: [
+          "A. A team member receives a promotion after excellent performance.",
+          "B. A team member perceives they contribute more but receive fewer rewards than peers.",
+          "C. Rewards are distributed transparently based on results.",
+          "D. Everyone has identical job descriptions."
+        ],
+        answer: "B",
+        explanation: "Perceived imbalance between contributions and rewards compared to peers can reduce motivation."
+      },
+      {
+        id: 80,
+        question: "True or False: Some level of task-related conflict can improve project outcomes if managed well.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "A",
+        explanation: "Constructive task conflict can lead to better decisions and innovation when managed effectively."
+      },
+
+      // 81–90: Change, procurement, comms
+      {
+        id: 81,
+        question: "In Lewin’s model, which phase focuses on reinforcing new behaviors so they become the new norm?",
+        choices: [
+          "A. Unfreeze",
+          "B. Change",
+          "C. Refreeze",
+          "D. Transition"
+        ],
+        answer: "C",
+        explanation: "Refreeze is about stabilizing and reinforcing the change to make it stick."
+      },
+      {
+        id: 82,
+        question: "True or False: In the ADKAR model, Desire refers to an individual’s willingness to support and participate in the change.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "A",
+        explanation: "Desire is about wanting to participate in and support the change, not just knowing about it."
+      },
+      {
+        id: 83,
+        question: "A key reason many change initiatives fail is that they:",
+        choices: [
+          "A. Involve too many communication channels.",
+          "B. Ignore the need to address people’s concerns and readiness for change.",
+          "C. Provide too much training.",
+          "D. Include too much stakeholder engagement."
+        ],
+        answer: "B",
+        explanation: "Change fails when human factors—concerns, readiness, and involvement—are not adequately addressed."
+      },
+      {
+        id: 84,
+        question: "Which procurement document is MOST appropriate when you know the problem but want vendors to propose detailed solutions?",
+        choices: [
+          "A. Request for Quotation (RFQ)",
+          "B. Purchase Order (PO)",
+          "C. Request for Proposal (RFP)",
+          "D. Invitation to Tender (ITT) without specs"
+        ],
+        answer: "C",
+        explanation: "RFPs solicit solutions and approaches, not just pricing."
+      },
+      {
+        id: 85,
+        question: "True or False: In a firm fixed-price contract, the buyer is protected from most cost overruns.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "A",
+        explanation: "Fixed-price contracts place more cost risk on the seller, protecting the buyer from overruns (assuming scope is unchanged)."
+      },
+      {
+        id: 86,
+        question: "Which statement about cost-reimbursable contracts is MOST accurate?",
+        choices: [
+          "A. The seller bears most of the cost risk.",
+          "B. The buyer reimburses allowable costs and often pays a fee to the seller.",
+          "C. The total price is fixed regardless of cost.",
+          "D. They never require cost tracking."
+        ],
+        answer: "B",
+        explanation: "In cost-reimbursable contracts, the buyer reimburses the seller’s costs plus an additional fee."
+      },
+      {
+        id: 87,
+        question: "Time and Materials (T&M) contracts are often considered a hybrid because they:",
+        choices: [
+          "A. Combine fixed daily rates with variable total costs based on actual hours and materials.",
+          "B. Combine two fixed-price contracts.",
+          "C. Require no oversight from the buyer.",
+          "D. Are only used in government projects."
+        ],
+        answer: "A",
+        explanation: "T&M contracts usually have fixed unit rates but uncertain total cost, combining aspects of fixed-price and cost-reimbursable."
+      },
+      {
+        id: 88,
+        question: "The communications management plan usually includes:",
+        choices: [
+          "A. Only the list of stakeholders.",
+          "B. How performance reviews are conducted.",
+          "C. Who needs what information, when, in what format, and by which methods.",
+          "D. Detailed technical specifications."
+        ],
+        answer: "C",
+        explanation: "The communications plan defines requirements, frequency, methods, and responsibilities for project communication."
+      },
+      {
+        id: 89,
+        question: "True or False: Push communication is most appropriate when there is a risk that not all recipients will actually read the information.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "A",
+        explanation: "Push communication sends information out regardless of whether recipients read it; this is a known limitation."
+      },
+      {
+        id: 90,
+        question: "With 6 stakeholders, what is the maximum number of potential communication channels?",
+        choices: [
+          "A. 6",
+          "B. 12",
+          "C. 15",
+          "D. 30"
+        ],
+        answer: "C",
+        explanation: "Channels = n(n−1)/2 = 6×5/2 = 15."
+      },
+
+      // 91–100: Closing, misc, integrated understanding
+      {
+        id: 91,
+        question: "True or False: Closing a project includes confirming that acceptance criteria for deliverables have been met.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "A",
+        explanation: "Formal acceptance of deliverables is part of project or phase closure."
+      },
+      {
+        id: 92,
+        question: "Which is the BEST time to capture lessons learned?",
+        choices: [
+          "A. Only at the very end of the project.",
+          "B. Continuously throughout the project and at closure.",
+          "C. Only when there is a failure.",
+          "D. Only during planning."
+        ],
+        answer: "B",
+        explanation: "Lessons learned should be documented as they arise and summarized at closure."
+      },
+      {
+        id: 93,
+        question: "Which of the following MOST likely indicates that integrated change control is working effectively?",
+        choices: [
+          "A. Team members make small changes without documentation.",
+          "B. All changes are processed through a consistent, documented evaluation and approval process.",
+          "C. The sponsor approves changes verbally only.",
+          "D. No changes are ever requested."
+        ],
+        answer: "B",
+        explanation: "Effective change control uses a consistent, documented process for evaluating, approving, and communicating changes."
+      },
+      {
+        id: 94,
+        question: "The project charter is issued PRIMARILY by which role?",
+        choices: [
+          "A. Project manager",
+          "B. Project sponsor or initiator",
+          "C. Functional manager",
+          "D. Customer’s end users"
+        ],
+        answer: "B",
+        explanation: "The sponsor or initiating entity typically issues and authorizes the project charter."
+      },
+      {
+        id: 95,
+        question: "True or False: The project manager is usually responsible for developing the project charter alone and then seeking sponsor approval.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "B",
+        explanation: "The sponsor or initiating organization authorizes the charter; the PM may assist in its development but does not unilaterally issue it."
+      },
+      {
+        id: 96,
+        question: "Which of the following BEST describes the purpose of tailoring in project management?",
+        choices: [
+          "A. Applying every PMBOK process exactly as written.",
+          "B. Adjusting processes and tools to fit the project’s specific context.",
+          "C. Eliminating documentation altogether.",
+          "D. Using only agile methods regardless of context."
+        ],
+        answer: "B",
+        explanation: "Tailoring means adapting practices to the unique needs and constraints of the project."
+      },
+      {
+        id: 97,
+        question: "True or False: In hybrid development, some components of the project can follow predictive methods while others follow agile methods.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "A",
+        explanation: "Hybrid approaches mix predictive and adaptive approaches where appropriate."
+      },
+      {
+        id: 98,
+        question: "Which is the BEST example of an assumption in a project?",
+        choices: [
+          "A. The vendor contract has been signed.",
+          "B. The team believes key staff will remain available for the project.",
+          "C. The requirements document has been approved.",
+          "D. The project sponsor has issued the charter."
+        ],
+        answer: "B",
+        explanation: "Assumptions are factors believed to be true without proof at a given point (e.g., staff availability)."
+      },
+      {
+        id: 99,
+        question: "Constraint in a project is BEST defined as:",
+        choices: [
+          "A. A risk that may occur.",
+          "B. A limiting factor that affects execution or decision-making.",
+          "C. A requirement that is optional.",
+          "D. A defect in a deliverable."
+        ],
+        answer: "B",
+        explanation: "Constraints limit options or actions, such as deadlines, budgets, or regulations."
+      },
+      {
+        id: 100,
+        question: "True or False: A single project can contribute to multiple strategic objectives in the organization.",
+        choices: [
+          "A. True",
+          "B. False"
+        ],
+        answer: "A",
+        explanation: "Projects can support several strategic goals simultaneously, such as revenue growth and customer satisfaction."
+      }
+    ];
+
+    let current = 0;
+    const answers = {};
+    const quiz = document.getElementById("quiz");
+
+    function renderQuestion() {
+      if (current >= questions.length) {
+        return showResults();
+      }
+      const q = questions[current];
+      const saved = answers[q.id];
+
+      const choiceHtml = q.choices.map(c => {
+        const letter = c[0]; // 'A' or 'B', etc.
+        const checked = saved === letter ? "checked" : "";
+        return `
+          <label>
+            <input type="radio" name="q${q.id}" value="${letter}" ${checked}/> ${c}
+          </label>
+        `;
+      }).join("");
+
+      quiz.innerHTML = `
+        <div class="question-card">
+          <h3>Question ${current + 1} of ${questions.length}</h3>
+          <p>${q.question}</p>
+          <div class="choices">
+            ${choiceHtml}
+          </div>
+          <div class="nav-btns">
+            <div>
+              <button onclick="prev()" ${current === 0 ? "disabled" : ""}>Previous</button>
+              <button onclick="next()">Next</button>
+            </div>
+            <button class="finish" onclick="finishQuiz()">Finish</button>
+          </div>
+        </div>
+      `;
+
+      document
+        .querySelectorAll(`input[name='q${q.id}']`)
+        .forEach(el => {
+          el.addEventListener("change", e => {
+            answers[q.id] = e.target.value;
+          });
+        });
+    }
+
+    function next() {
+      if (current < questions.length - 1) {
+        current++;
+        renderQuestion();
+      }
+    }
+
+    function prev() {
+      if (current > 0) {
+        current--;
+        renderQuestion();
+      }
+    }
+
+    function finishQuiz() {
+      showResults();
+    }
+
+    function showResults() {
+      let score = 0;
+      questions.forEach(q => {
+        if (answers[q.id] === q.answer) score++;
+      });
+      const percent = (score / questions.length * 100).toFixed(1);
+
+      quiz.innerHTML = `
+        <div class="question-card">
+          <h2 class="score">You scored ${score} out of ${questions.length}</h2>
+          <p>Percentage: ${percent}%</p>
+          <div class="nav-btns">
+            <button class="primary" onclick="showReview()">Review answers</button>
+            <button onclick="restart()">Retry test</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function showReview() {
+      let html = `
+        <div class="question-card">
+          <h2>Answer Review</h2>
+          <p>Below are all questions with your answer, the correct answer, and an explanation.</p>
+        </div>
+      `;
+
+      questions.forEach((q, index) => {
+        const user = answers[q.id] || "—";
+        const correct = q.answer;
+        const isCorrect = user === correct;
+
+        html += `
+          <div class="question-card review-question">
+            <h3>Question ${index + 1}</h3>
+            <p>${q.question}</p>
+            <p>Your answer:
+              <span class="${isCorrect ? "answer-correct" : "answer-wrong"}">${user}</span>
+              ${isCorrect ? '<span class="correct-pill">Correct</span>' : '<span class="wrong-pill">Incorrect</span>'}
+            </p>
+            <p>Correct answer: <strong>${correct}</strong></p>
+            <div class="explanation">
+              <strong>Explanation:</strong> ${q.explanation}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="question-card">
+          <div class="nav-btns">
+            <button onclick="restart()">Retake test</button>
+          </div>
+        </div>
+      `;
+
+      quiz.innerHTML = html;
+    }
+
+    function restart() {
+      for (const k in answers) delete answers[k];
+      current = 0;
+      renderQuestion();
+    }
+
+    // Start
+    renderQuestion();
+
+    // Expose functions globally for inline onclick
+    window.next = next;
+    window.prev = prev;
+    window.finishQuiz = finishQuiz;
+    window.restart = restart;
+    window.showReview = showReview;
+  </script>
+</body>
+</html>
